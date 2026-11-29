@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A classroom demonstration for manually comparing report values with the reference intervals printed by a laboratory.">
+  <title>Report Reader | MedExplain Rural</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/upload.css">
+  <script src="../../index.js" defer></script>
+  <script src="../js/upload.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+  <main id="main" class="content">
+    <section class="page-intro">
+      <p class="eyebrow">Understand your own report entries</p>
+      <h1>Report reader and plain-language guide</h1>
+      <p>Paste readable text copied from a laboratory report to identify supported result rows, review them, and understand common medical terms in everyday language. You can also enter a result manually when its layout is not recognised.</p>
+    </section>
+
+    <div class="notice safety-notice">
+      <strong>Important:</strong> This is an educational classroom prototype, not a diagnostic tool. Selecting a PDF or image does not extract its text. Do not enter identifiable patient information. Use the reference interval and units printed by the same laboratory. A result outside an interval does not by itself diagnose a condition or determine urgency.
+    </div>
+
+    <section class="card upload-card" aria-labelledby="intake-heading">
+      <p class="eyebrow">Start here · identify the report</p>
+      <h2 id="intake-heading">What type of report are you reading?</h2>
+      <p class="muted">This helps MedExplain choose relevant explanations. If you are unsure, choose “Not sure”.</p>
+      <div class="reader-form-grid">
+        <div class="field"><label for="report-type">Report type</label><select id="report-type"><option value="not-sure">Not sure / mixed report</option><option value="cbc">Complete blood count (CBC)</option><option value="metabolic">Metabolic / kidney / liver panel</option><option value="lipid">Cholesterol / lipid profile</option><option value="glucose">Glucose / diabetes tests</option><option value="thyroid">Thyroid profile</option><option value="urine">Urine examination</option><option value="other">Other laboratory report</option></select></div>
+        <div class="field"><label for="reader-language">Explanation style</label><select id="reader-language"><option value="simple">Simple everyday English</option><option value="clinical">Detailed medical explanation</option></select></div>
+        <div class="field"><label for="report-context">Which reference note applies on the report?</label><select id="report-context"><option value="not-sure">Not sure / no note shown</option><option value="adult">Adult reference interval</option><option value="child">Child / paediatric interval</option><option value="pregnancy">Pregnancy-specific interval</option><option value="other">Another age/sex-specific note</option></select></div>
+        <div class="field"><label for="range-source">Where did you get the interval?</label><select id="range-source"><option value="same-line">Printed on the same test line</option><option value="separate-table">Printed in a separate range table</option><option value="not-shown">No range shown / cannot find it</option></select></div>
+      </div>
+      <div class="notice reader-followup" id="report-guidance" aria-live="polite">If you do not know the report type, you can still paste its text. MedExplain will identify only lines it can recognise and ask you to review uncertain lines.</div>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="extract-heading">
+      <p class="eyebrow">Text extraction · no retyping each field</p>
+      <h2 id="extract-heading">Read text copied from your report</h2>
+      <p>For a text-based PDF, select and copy the report table, then paste it below. The reader looks for lines containing a test name, result, unit and reference interval. Scanned PDFs and photos cannot be read by this version.</p>
+      <label for="report-text">Paste report text</label>
+      <textarea id="report-text" rows="7" placeholder="Example format:
+Hemoglobin 13.5 g/dL 12.0 - 16.0
+Creatinine 0.9 mg/dL 0.6 - 1.2"></textarea>
+      <div class="actions"><button class="button" id="parse-report" type="button">Extract recognisable results</button><button class="button secondary" id="load-sample-report" type="button">Load fictional sample text</button><button class="button secondary" id="clear-report-text" type="button">Clear pasted text</button></div>
+      <p class="small" id="extract-feedback" role="status" aria-live="polite">Nothing has been extracted yet. Parsed values will be shown for your review before they are added.</p>
+      <div id="extraction-review" class="extraction-review" hidden></div>
+      <div class="notice" id="clarification-box" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="file-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Optional local selection</p><h2 id="file-heading">Choose a report file</h2></div>
+        <span class="demo-chip">No upload</span>
+      </div>
+      <label class="drop-area" for="report-file">
+        <span class="upload-symbol" aria-hidden="true">↑</span>
+        <strong>Select a report file from your device</strong>
+        <span class="muted">PDF / JPG / PNG / WEBP · local selection only</span>
+        <input id="report-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+      </label>
+      <p id="file-feedback" class="small" aria-live="polite">No file selected. You can use the manual reader without selecting a file.</p>
+      <p class="small">The selected file is not uploaded or read by this core A3 version. PDF and image OCR requires an additional PDF/OCR library outside the required core JavaScript scope. For a text-based PDF, copy its table text and paste it in the reader above. Scanned PDFs and photos need approved OCR software.</p>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="entry-heading">
+      <p class="eyebrow">Step 1 · Enter one test at a time</p>
+      <h2 id="entry-heading">Add a result from the report</h2>
+      <p class="muted">Copy the number and unit carefully. The lower and upper limits must come from the same report's reference interval. If the report gives a special interval for age, sex or pregnancy, check that you are reading the correct row. If no interval is printed, do not invent one.</p>
+      <form id="result-entry-form" novalidate>
+        <div class="reader-form-grid">
+          <div class="field field-wide">
+            <label for="test-name">Test name *</label>
+            <input id="test-name" name="testName" type="text" list="test-suggestions" placeholder="Example: Hemoglobin (Hb)" autocomplete="off" required>
+            <datalist id="test-suggestions">
+              <option value="Hemoglobin"><option value="White blood cells"><option value="Platelets"><option value="MCV"><option value="Fasting glucose"><option value="HbA1c"><option value="Creatinine"><option value="eGFR"><option value="ALT"><option value="AST"><option value="TSH"><option value="Sodium"><option value="Potassium"><option value="Total cholesterol"><option value="LDL cholesterol"><option value="HDL cholesterol"><option value="Triglycerides"><option value="CRP">
+            </datalist>
+            <small class="field-hint">Start typing to see common terms. You may enter another test name too.</small>
+            <small class="error" id="test-name-error"></small>
+          </div>
+          <div class="field">
+            <label for="measured-value">Your result *</label>
+            <input id="measured-value" name="measuredValue" type="number" step="any" placeholder="e.g. 13.5" required>
+            <small class="error" id="measured-value-error"></small>
+          </div>
+          <div class="field">
+            <label for="result-unit">Unit *</label>
+            <input id="result-unit" name="unit" type="text" placeholder="e.g. g/dL" required>
+            <small class="error" id="result-unit-error"></small>
+          </div>
+          <div class="field">
+            <label for="range-low">Lab lower limit *</label>
+            <input id="range-low" name="rangeLow" type="number" step="any" placeholder="e.g. 12" required>
+            <small class="error" id="range-low-error"></small>
+          </div>
+          <div class="field">
+            <label for="range-high">Lab upper limit *</label>
+            <input id="range-high" name="rangeHigh" type="number" step="any" placeholder="e.g. 16" required>
+            <small class="error" id="range-high-error"></small>
+          </div>
+        </div>
+        <div id="term-preview" class="term-preview" aria-live="polite">
+          <strong>Term explanation will appear here.</strong>
+          <p>Enter a test name to see whether MedExplain has a plain-language glossary entry for it.</p>
+        </div>
+        <div class="actions">
+          <button class="button" type="submit">Add this result</button>
+          <button class="button secondary" type="reset" id="reset-entry">Clear fields</button>
+        </div>
+        <p id="entry-feedback" class="small" role="status" aria-live="polite">No results entered yet.</p>
+      </form>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="entered-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Step 2 · Compare with your lab's interval</p><h2 id="entered-heading">Your entered results</h2></div>
+        <button class="button secondary small-button" id="clear-all-results" type="button">Clear all results</button>
+      </div>
+      <div class="reader-stats" aria-label="Entered result summary">
+        <div class="reader-stat"><strong id="entered-total">0</strong><span>Entered</span></div>
+        <div class="reader-stat"><strong id="entered-within">0</strong><span>Within interval</span></div>
+        <div class="reader-stat"><strong id="entered-below">0</strong><span>Below interval</span></div>
+        <div class="reader-stat"><strong id="entered-above">0</strong><span>Above interval</span></div>
+      </div>
+      <p class="small" id="reader-summary" aria-live="polite">Your entered result cards will appear here.</p>
+      <div id="entered-results" class="entered-results" aria-live="polite"></div>
+      <p id="entered-empty" class="empty-message">No results have been added. Complete the form above to begin.</p>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="discussion-heading">
+      <p class="eyebrow">Step 3 · Prepare for your appointment</p>
+      <h2 id="discussion-heading">Doctor discussion notes</h2>
+      <p>Generate a short summary of the entries you added. Review it and discuss it with a qualified healthcare professional. This summary is not a diagnosis.</p>
+      <button class="button" id="make-summary" type="button">Generate discussion summary</button>
+      <label for="doctor-summary" class="summary-label">Your discussion summary</label>
+      <textarea id="doctor-summary" rows="8" placeholder="Your summary will appear here. You can select and copy it manually."></textarea>
+      <p class="small">This text stays in this page while it is open. It is not sent or saved by the website.</p>
+    </section>
+
+    <section class="card upload-card" aria-labelledby="glossary-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Step 4 · Learn medical vocabulary</p><h2 id="glossary-heading">Medical terms, explained simply</h2></div>
+        <span class="demo-chip">Learning glossary</span>
+      </div>
+      <p class="muted">Search a term to learn what it measures, why clinicians may request it, and what you can ask at an appointment.</p>
+      <div class="control-row glossary-controls">
+        <div><label for="glossary-search">Search medical terms</label><input id="glossary-search" type="search" placeholder="e.g. kidney, blood, thyroid"></div>
+        <div><label for="glossary-category">Category</label><select id="glossary-category"><option value="all">All categories</option><option value="Blood count">Blood count</option><option value="Glucose">Glucose</option><option value="Kidney">Kidney</option><option value="Liver">Liver</option><option value="Electrolytes">Electrolytes</option><option value="Heart health">Heart health</option><option value="Hormones">Hormones</option><option value="Inflammation">Inflammation</option><option value="Urine">Urine</option><option value="Report terms">Report terms</option></select></div>
+        <div><label for="glossary-sort">Sort terms</label><select id="glossary-sort"><option value="az">A to Z</option><option value="za">Z to A</option></select></div>
+      </div>
+      <p id="glossary-count" class="small" aria-live="polite"></p>
+      <div id="glossary-grid" class="glossary-grid"></div>
+      <p id="glossary-empty" class="empty-message" hidden>No terms match your search. Try a shorter term or choose another category.</p>
+    </section>
+
+    <section class="card upload-card">
+      <h2>Still need the original sample outcomes?</h2>
+      <p>The separate sample-results page preserves the eight fictional examples from the original project. These examples are not generated from your selected file or your manually entered results.</p>
+      <div class="actions"><a class="button secondary" href="results.html">View eight sample results</a><a class="button secondary" href="community.html#questions">Prepare a question</a></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
