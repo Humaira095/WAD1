@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | MedExplain Rural</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/community.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+  <script src="../../index.js" defer></script>
+  <script src="../js/community.js" defer></script>
+  <script src="/js/chatbot.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="content">
+    <section class="page-intro">
+      <p class="eyebrow">Learn together</p>
+      <h1>Community health library</h1>
+      <p>Explore educational examples for families, caregivers and community health workers.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore and save</p>
+          <h2>Health topics</h2>
+          <p class="muted">Search, filter and sort the library. Add useful topics to your temporary reading list.</p>
+        </div>
+        <span class="library-count" id="tip-count">6 topics</span>
+      </div>
+      <div class="control-row">
+        <div><label for="tip-search">Search topics</label><input type="search" id="tip-search" placeholder="Search title or description"></div>
+        <div><label for="category-filter">Category</label><select id="category-filter"><option value="all">All categories</option><option value="Nutrition">Nutrition</option><option value="Mother & Child">Mother &amp; Child</option><option value="Diabetes">Diabetes</option><option value="First aid">First aid</option></select></div>
+        <div><label for="tip-sort">Sort by</label><select id="tip-sort"><option value="title-asc">Title A–Z</option><option value="title-desc">Title Z–A</option><option value="rating-desc">Rating high to low</option><option value="rating-asc">Rating low to high</option></select></div>
+      </div>
+      <div id="tip-list" class="tip-grid" aria-live="polite"></div>
+      <p id="no-results" class="empty-message" hidden>No topics match your search. Try another keyword or category.</p>
+    </section>
+
+    <section class="card reading-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your selections</p><h2>Reading list</h2></div>
+        <button type="button" class="button secondary" id="clear-reading">Clear list</button>
+      </div>
+      <p id="reading-summary" aria-live="polite">Selected topics: 0 | Average rating: 0</p>
+      <ul id="selected-list" class="selected-list"></ul>
+      <p class="small">This list exists only while this page remains open; it is not saved to an account.</p>
+    </section>
+
+    <div class="info-grid section-block">
+      <section class="card">
+        <h2>Find a clinic</h2>
+        <p>Choose a district to search on an external map. Listings are not verified by this website.</p>
+        <form id="clinic-form">
+          <label for="district">District</label>
+          <select id="district">
+            <option value="Islamabad, Pakistan">Islamabad</option>
+            <option value="Rawalpindi, Pakistan">Rawalpindi</option>
+            <option value="Karachi, Pakistan">Karachi</option>
+          </select>
+          <button class="button" type="submit">Search on Google Maps</button>
+        </form>
+      </section>
+
+      <section class="card" id="questions">
+        <h2>Prepare a question</h2>
+        <p>This writing space does not send or save your question.</p>
+        <label for="question">What would you like to ask?</label>
+        <textarea id="question" rows="5" maxlength="500" placeholder="Write a question to discuss with a health professional..."></textarea>
+        <div class="question-tools">
+          <span id="question-count" class="small">0 / 500 characters</span>
+          <button type="button" class="button secondary" id="clear-question">Clear question</button>
+        </div>
+      </section>
+    </div>
+    <p class="small">General educational content, not individual medical advice.</p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Floating AI Chatbot -->
+  <button id="chatToggle" class="chat-toggle" type="button" aria-expanded="false">
+    <span class="chat-toggle-icon">✚</span> Ask MedExplain AI
+  </button>
+
+  <section id="chatWindow" class="chat-window" hidden aria-label="MedExplain AI Assistant">
+    <header class="chat-header">
+      <div>
+        <span class="chat-badge">CLINICAL EDUCATION AGENT</span>
+        <h3>MedExplain AI</h3>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chatClear" type="button" class="chat-icon-btn" title="Clear conversation">Clear</button>
+        <button id="chatClose" type="button" class="chat-icon-btn" aria-label="Close chatbot">×</button>
+      </div>
+    </header>
+
+    <div class="chat-toolbar">
+      <select id="modelSelect" aria-label="Select AI Model">
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+        <option value="grok-3-mini">Grok 3 Mini (xAI)</option>
+        <option value="deepseek-chat">DeepSeek Free / Chat</option>
+      </select>
+      <select id="modeSelect" aria-label="Response Style">
+        <option value="concise" selected>Classified Brief</option>
+        <option value="detailed">Clinical Detail</option>
+      </select>
+    </div>
+
+    <div class="chat-chips" id="chatChips">
+      <button type="button" class="chip-btn" data-prompt="Normal resting pulse rate classified by age (infants, children, adults, seniors)">Pulse Rate by Age</button>
+      <button type="button" class="chip-btn" data-prompt="Explain Hemoglobin 10.5 g/dL briefly with reference intervals">Hemoglobin 10.5 g/dL</button>
+      <button type="button" class="chip-btn" data-prompt="Normal blood pressure categories (normal, elevated, stage 1, stage 2)">BP Categories</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+      <div class="bot-message">
+        Welcome to <strong>MedExplain Rural</strong>. Ask about lab values, vital signs, or medical terms for classified, easy-to-read reference ranges.
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="Ask a clinical term or lab value..." maxlength="4000" required />
+      <button id="sendButton" type="submit">Send</button>
+    </form>
+
+    <p class="chat-disclaimer">Educational reference only · Not a medical diagnosis.</p>
+  </section>
+</body>
+</html>

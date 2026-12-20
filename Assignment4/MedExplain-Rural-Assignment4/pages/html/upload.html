@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A classroom demonstration for manually comparing report values with the reference intervals printed by a laboratory.">
+  <title>Report Reader | MedExplain Rural</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/upload.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+  <script src="../../index.js" defer></script>
+  <script src="../js/upload.js" defer></script>
+  <script src="/js/chatbot.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+  <main id="main" class="content">
+    <!-- KEEP YOUR EXISTING <main> CONTENT IN upload.html HERE -->
+  </main>
+  <div id="site-footer"></div>
+
+  <!-- Floating AI Chatbot -->
+  <button id="chatToggle" class="chat-toggle" type="button" aria-expanded="false">
+    <span class="chat-toggle-icon">✚</span> Ask MedExplain AI
+  </button>
+
+  <section id="chatWindow" class="chat-window" hidden aria-label="MedExplain AI Assistant">
+    <header class="chat-header">
+      <div>
+        <span class="chat-badge">CLINICAL EDUCATION AGENT</span>
+        <h3>MedExplain AI</h3>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chatClear" type="button" class="chat-icon-btn" title="Clear conversation">Clear</button>
+        <button id="chatClose" type="button" class="chat-icon-btn" aria-label="Close chatbot">×</button>
+      </div>
+    </header>
+
+    <div class="chat-toolbar">
+      <select id="modelSelect" aria-label="Select AI Model">
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+        <option value="grok-3-mini">Grok 3 Mini (xAI)</option>
+        <option value="deepseek-chat">DeepSeek Free / Chat</option>
+      </select>
+      <select id="modeSelect" aria-label="Response Style">
+        <option value="concise" selected>Classified Brief</option>
+        <option value="detailed">Clinical Detail</option>
+      </select>
+    </div>
+
+    <div class="chat-chips" id="chatChips">
+      <button type="button" class="chip-btn" data-prompt="Normal resting pulse rate classified by age (infants, children, adults, seniors)">Pulse Rate by Age</button>
+      <button type="button" class="chip-btn" data-prompt="Explain Hemoglobin 10.5 g/dL briefly with reference intervals">Hemoglobin 10.5 g/dL</button>
+      <button type="button" class="chip-btn" data-prompt="Normal blood pressure categories (normal, elevated, stage 1, stage 2)">BP Categories</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+      <div class="bot-message">
+        Welcome to <strong>MedExplain Rural</strong>. Ask about lab values, vital signs, or medical terms for classified, easy-to-read reference ranges.
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="Ask a clinical term or lab value..." maxlength="4000" required />
+      <button id="sendButton" type="submit">Send</button>
+    </form>
+
+    <p class="chat-disclaimer">Educational reference only · Not a medical diagnosis.</p>
+  </section>
+</body>
+</html>
