@@ -13,7 +13,6 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const path = require("path");
 app.use(express.static(path.join(__dirname, "../frontend")));
 
 app.use(express.json());
