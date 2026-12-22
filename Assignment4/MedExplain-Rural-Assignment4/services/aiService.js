@@ -31,18 +31,19 @@ STYLE: CLINICAL DETAIL
 };
 
 const GEMINI_MODELS = new Set([
-  "gemini-3.5-flash-lite",
-  "gemini-3.8-flash",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-2.0-flash",
 ]);
 
 export async function generateMedicalReply(
   messages,
-  selectedModel = "gemini-3.5-flash-lite",
+  selectedModel = "gemini-2.5-flash-lite",
   mode = "concise"
 ) {
   const modelId = GEMINI_MODELS.has(selectedModel)
     ? selectedModel
-    : "gemini-3.5-flash-lite";
+    : "gemini-2.5-flash-lite";
 
   const styleRule =
     mode === "detailed" ? MODE_INSTRUCTIONS.detailed : MODE_INSTRUCTIONS.concise;
@@ -61,6 +62,7 @@ export async function generateMedicalReply(
 
   return { text, modelUsed: modelId };
 }
+
 export function toPlainClinicalText(input = "") {
   return String(input)
     .replace(/\r\n/g, "\n")

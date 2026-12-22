@@ -13,18 +13,16 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.static(path.join(__dirname, "../frontend")));
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve ALL Assignment 3 static files: index.html, pages/, formValidation/, assets/, css/, js/
+// Serve static files: index.html, pages/, formValidation/, assets/, css/, js/
 app.use(express.static(__dirname));
 
 // Mount AI Chatbot API routes
 app.use("/api/chat", chatRoutes);
 
-// Health check for debugging env/DB status safely (no secret leakage)
+// Health check
 app.get("/api/health", (req, res) => {
   res.json({
     ok: true,
